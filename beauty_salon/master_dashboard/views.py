@@ -1253,6 +1253,20 @@ class OrderView(PaginatedListView):
                 cursor.execute('SELECT calc_sum(%s)', [order.pk])
                 result = cursor.fetchone()
                 order.calc_sum = result[0] if result is not None else None
+
+                order.constraints_met = True
+                positions = OrderPosition.objects.filter(order_id=order.pk)
+                for position in positions:
+                    cursor.execute(
+                        'SELECT service_constraints_met(%s)',
+                        [position.service_id],
+                    )
+                    result = cursor.fetchone()
+                    position_constraints_met = (
+                        result[0] if result is not None else None
+                    )
+                    if position_constraints_met is False:
+                        order.constraints_met = False
         return context
 
 
@@ -1277,11 +1291,23 @@ class OrderPositionListView(PaginatedListView):
     context_object_name = 'positions'
 
     def get_queryset(self):
-        return OrderPosition.objects.filter(order_id=self.kwargs['order_id'])
+        return OrderPosition.objects.filter(
+            order_id=self.kwargs['order_id'],
+        ).select_related('service')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['order'] = get_object_or_404(Order, pk=self.kwargs['order_id'])
+        with connection.cursor() as cursor:
+            for position in context['positions']:
+                cursor.execute(
+                    'SELECT service_constraints_met(%s)',
+                    [position.service_id],
+                )
+                result = cursor.fetchone()
+                position.constraints_met = (
+                    result[0] if result is not None else None
+                )
         return context
 
 

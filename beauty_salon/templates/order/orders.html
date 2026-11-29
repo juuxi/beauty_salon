@@ -10,7 +10,7 @@
 <div class="container">
     <div class="list-grid">
         {% for order in orders %}
-        <div class="card">
+        <div class="card{% if order.constraints_met == False %} card--constraint-violation{% endif %}">
             <div class="card__header">
                 <h3>Заказ №{{ order.id }}</h3>
                 <div class="card__actions">
@@ -30,6 +30,9 @@
                         {% endif %}
                     </strong>
                 </p>
+                {% if order.constraints_met == False %}
+                    <p class="text-danger">Нарушены ограничения для позиций заказа</p>
+                {% endif %}
                 <p><a href="{% url 'master_dashboard:order_positions' order_id=order.id %}" class="btn-link btn--beauty">Позиции заказа</a></p>
             </div>
         </div>

@@ -10,7 +10,7 @@
 <div class="container">
     <div class="list-grid">
         {% for position in positions %}
-        <div class="card">
+        <div class="card{% if position.constraints_met == False %} card--constraint-violation{% endif %}">
             <div class="card__header">
                 <h3>{{ position.service.name }}</h3>
                 <div class="card__actions">
@@ -21,6 +21,9 @@
             <div class="card__body">
                 <p>Количество: <strong>{{ position.amount }}</strong></p>
                 <p>Время оказания: <strong>{{ position.provision_time|date:"d.m.Y H:i" }}</strong></p>
+                {% if position.constraints_met == False %}
+                    <p class="text-danger">Нарушены ограничения для этой позиции</p>
+                {% endif %}
             </div>
         </div>
         {% empty %}

@@ -1,11 +1,78 @@
 from types import SimpleNamespace
 from unittest import TestCase
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 
 from master_dashboard import views
 
 
 class DashboardCardFunctionTests(TestCase):
+    def test_order_card_is_marked_when_a_position_service_violates_constraints(self):
+        orders = [SimpleNamespace(pk=2)]
+        positions = [SimpleNamespace(service_id=7)]
+        cursor = MagicMock()
+        cursor.fetchone.side_effect = [(1250,), (False,),]
+
+        with (
+            patch.object(
+                views.PaginatedListView,
+                'get_context_data',
+                return_value={'orders': orders},
+            ),
+            patch(
+                'master_dashboard.views.OrderPosition.objects.filter',
+                return_value=positions,
+            ),
+            patch(
+                'master_dashboard.views.connection.cursor',
+            ) as cursor_factory,
+        ):
+            cursor_factory.return_value.__enter__.return_value = cursor
+            context = views.OrderView().get_context_data()
+
+        self.assertFalse(context['orders'][0].constraints_met)
+        self.assertEqual(
+            cursor.execute.call_args_list,
+            [
+                call('SELECT calc_sum(%s)', [2]),
+                call(
+                    'SELECT service_constraints_met(%s)',
+                    [7],
+                ),
+            ],
+        )
+
+    def test_order_position_cards_show_constraint_status(self):
+        positions = [
+            SimpleNamespace(service_id=4),
+            SimpleNamespace(service_id=9),
+        ]
+        cursor = MagicMock()
+        cursor.fetchone.side_effect = [(True,), (False,),]
+
+        with (
+            patch.object(
+                views.PaginatedListView,
+                'get_context_data',
+                return_value={'positions': positions},
+            ),
+            patch(
+                'master_dashboard.views.get_object_or_404',
+                return_value=SimpleNamespace(pk=3),
+            ),
+            patch(
+                'master_dashboard.views.connection.cursor',
+            ) as cursor_factory,
+        ):
+            cursor_factory.return_value.__enter__.return_value = cursor
+            context = views.OrderPositionListView(
+                kwargs={'order_id': 3},
+            ).get_context_data()
+
+        self.assertEqual(
+            [position.constraints_met for position in context['positions']],
+            [True, False],
+        )
+
     def test_service_cards_show_time_and_unit_from_tr_to(self):
         services = [SimpleNamespace(pk=4), SimpleNamespace(pk=9)]
         cursor = MagicMock()
@@ -66,6 +133,10 @@ class DashboardCardFunctionTests(TestCase):
                 views.PaginatedListView,
                 'get_context_data',
                 return_value={'orders': orders},
+            ),
+            patch(
+                'master_dashboard.views.OrderPosition.objects.filter',
+                return_value=[],
             ),
             patch(
                 'master_dashboard.views.connection.cursor',

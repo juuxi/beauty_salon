@@ -366,6 +366,17 @@ a {
     box-shadow: var(--shadow-hover);
 }
 
+.card--constraint-violation {
+    border: 2px solid #dc3545;
+    background: #fff5f5;
+}
+
+.text-danger {
+    color: #dc3545;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
 .card__header {
     display: flex;
     justify-content: space-between;
