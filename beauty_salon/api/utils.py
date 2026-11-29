@@ -88,14 +88,23 @@ def service_validate_general(view, values):
                                                     for the given class'})
 
         elif param.data_type == 'enum':
-            try:
-                value = int(value)
-            except ValueError:
+            value_obj = Value.objects.filter(
+                enumeration=param.enumeration,
+                data=str(value),
+            ).first()
+            if value_obj is None:
+                try:
+                    value_obj = get_or_validation_error(
+                        Value,
+                        int(value),
+                        'values',
+                    )
+                except (TypeError, ValueError):
+                    value_obj = None
+            if value_obj is None:
                 raise serializers.ValidationError(
-                    {'values': f'Expected id(integer) for value of parameter, \
-                    {param} got {type(value).__name__}'}
+                    {'values': f'Unknown enum value for parameter {param}'}
                 )
-            value_obj = get_or_validation_error(Value, value, 'values')
             if value_obj.enumeration != param.enumeration:
                 raise serializers.ValidationError(
                     {'values': f'value with id {id} is created \

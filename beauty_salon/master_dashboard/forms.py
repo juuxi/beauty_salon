@@ -137,6 +137,23 @@ class ServiceValueForm(forms.ModelForm):
         ).order_by('num')
         if self.parameter.enumeration:
             self.fields['form_value'].required = False
+            if self.instance.pk:
+                enum_value = Value.objects.filter(
+                    enumeration=self.parameter.enumeration,
+                    data=str(self.instance.value),
+                ).first()
+                if enum_value is None:
+                    try:
+                        enum_value_id = int(str(self.instance.value))
+                    except (TypeError, ValueError):
+                        enum_value_id = None
+                    if enum_value_id is not None:
+                        enum_value = Value.objects.filter(
+                            pk=enum_value_id,
+                            enumeration=self.parameter.enumeration,
+                        ).first()
+                if enum_value is not None:
+                    self.fields['enum_value'].initial = enum_value.pk
         else:
             self.fields['enum_value'].required = False
 
@@ -159,7 +176,7 @@ class ServiceValueForm(forms.ModelForm):
         if form_value:
             instance.value = form_value
         if enum_value:
-            instance.value = enum_value
+            instance.value = str(enum_value.data)
 
         if commit:
             instance.save()

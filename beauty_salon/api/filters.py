@@ -148,7 +148,7 @@ class ServiceFilter(django_filters.FilterSet):
                     value_id = value_obj.id
                     matching_service_ids = (
                         ParameterValueService.objects
-                        .filter(value=value_id)
+                        .filter(value__in=(str(value_id), str(value_obj.data)))
                         .values_list('service', flat=True)
                         .distinct()
                     )

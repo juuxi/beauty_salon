@@ -28,6 +28,23 @@ from .utils import (
 )
 
 
+def enum_value_data(value, enumeration):
+    value_obj = Value.objects.filter(
+        enumeration=enumeration,
+        data=str(value),
+    ).first()
+    if value_obj is not None:
+        return value_obj.data
+    try:
+        value_obj = Value.objects.get(
+            id=int(value),
+            enumeration=enumeration,
+        )
+        return value_obj.data
+    except (TypeError, ValueError, Value.DoesNotExist):
+        return value
+
+
 class MeasuringUnitSerializer(serializers.ModelSerializer):
 
     class Meta:
@@ -203,6 +220,8 @@ class ServiceSerializer(serializers.ModelSerializer):
 
         if values:
             for value, param in zip(values, base_class.parameters.all()):
+                if param.data_type == 'enum':
+                    value = enum_value_data(value, param.enumeration)
                 ParameterValueService.objects.create(
                     service=service_obj,
                     parameter=param,
@@ -228,6 +247,8 @@ class ServiceSerializer(serializers.ModelSerializer):
             instance.parameter_values.all().delete()
 
             for value, param in zip(values, base_class.parameters.all()):
+                if param.data_type == 'enum':
+                    value = enum_value_data(value, param.enumeration)
                 ParameterValueService.objects.create(
                     service=instance,
                     parameter=param,
@@ -243,13 +264,14 @@ class ServiceSerializer(serializers.ModelSerializer):
         if instance.is_variant:
             for param in base_class.parameters.all():
                 if param.data_type == 'enum':
-                    value_id = ParameterValueService.objects.get(
+                    stored_value = ParameterValueService.objects.get(
                         parameter=param,
                         service=instance
                     ).value
-                    value_id = int(value_id)
-                    value_obj = Value.objects.get(id=value_id)
-                    values_text[param.name] = value_obj.data
+                    values_text[param.name] = enum_value_data(
+                        stored_value,
+                        param.enumeration,
+                    )
                 else:
                     values_text[param.name] = ParameterValueService.objects.get(
                         parameter=param,
