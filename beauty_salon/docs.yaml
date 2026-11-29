@@ -1058,6 +1058,312 @@ paths:
       responses:
         '200':
           description: No response body
+  /api/conjuncts/:
+    get:
+      operationId: conjuncts_list
+      tags:
+      - conjuncts
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Conjunct'
+          description: ''
+    post:
+      operationId: conjuncts_create
+      tags:
+      - conjuncts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Conjunct'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Conjunct'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Conjunct'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conjunct'
+          description: ''
+  /api/conjuncts/{id}/:
+    get:
+      operationId: conjuncts_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this conjunct.
+        required: true
+      tags:
+      - conjuncts
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conjunct'
+          description: ''
+    put:
+      operationId: conjuncts_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this conjunct.
+        required: true
+      tags:
+      - conjuncts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Conjunct'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Conjunct'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Conjunct'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conjunct'
+          description: ''
+    patch:
+      operationId: conjuncts_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this conjunct.
+        required: true
+      tags:
+      - conjuncts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedConjunct'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedConjunct'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedConjunct'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conjunct'
+          description: ''
+    delete:
+      operationId: conjuncts_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this conjunct.
+        required: true
+      tags:
+      - conjuncts
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/constraints/:
+    get:
+      operationId: constraints_list
+      tags:
+      - constraints
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FunctionConstraint'
+          description: ''
+    post:
+      operationId: constraints_create
+      tags:
+      - constraints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FunctionConstraint'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FunctionConstraint'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FunctionConstraint'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FunctionConstraint'
+          description: ''
+  /api/constraints/{id}/:
+    get:
+      operationId: constraints_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this function constraint.
+        required: true
+      tags:
+      - constraints
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FunctionConstraint'
+          description: ''
+    put:
+      operationId: constraints_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this function constraint.
+        required: true
+      tags:
+      - constraints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FunctionConstraint'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FunctionConstraint'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FunctionConstraint'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FunctionConstraint'
+          description: ''
+    patch:
+      operationId: constraints_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this function constraint.
+        required: true
+      tags:
+      - constraints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedFunctionConstraint'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedFunctionConstraint'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedFunctionConstraint'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FunctionConstraint'
+          description: ''
+    delete:
+      operationId: constraints_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this function constraint.
+        required: true
+      tags:
+      - constraints
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
   /api/economic_activity_subjects/:
     get:
       operationId: economic_activity_subjects_list
@@ -1909,159 +2215,6 @@ paths:
       responses:
         '204':
           description: No response body
-  /api/order_positions/:
-    get:
-      operationId: order_positions_list
-      tags:
-      - order_positions
-      security:
-      - cookieAuth: []
-      - basicAuth: []
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/OrderPosition'
-          description: ''
-    post:
-      operationId: order_positions_create
-      tags:
-      - order_positions
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/OrderPosition'
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: '#/components/schemas/OrderPosition'
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/OrderPosition'
-        required: true
-      security:
-      - cookieAuth: []
-      - basicAuth: []
-      - {}
-      responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/OrderPosition'
-          description: ''
-  /api/order_positions/{id}/:
-    get:
-      operationId: order_positions_retrieve
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: A unique integer value identifying this order position.
-        required: true
-      tags:
-      - order_positions
-      security:
-      - cookieAuth: []
-      - basicAuth: []
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/OrderPosition'
-          description: ''
-    put:
-      operationId: order_positions_update
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: A unique integer value identifying this order position.
-        required: true
-      tags:
-      - order_positions
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/OrderPosition'
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: '#/components/schemas/OrderPosition'
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/OrderPosition'
-        required: true
-      security:
-      - cookieAuth: []
-      - basicAuth: []
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/OrderPosition'
-          description: ''
-    patch:
-      operationId: order_positions_partial_update
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: A unique integer value identifying this order position.
-        required: true
-      tags:
-      - order_positions
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/PatchedOrderPosition'
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: '#/components/schemas/PatchedOrderPosition'
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/PatchedOrderPosition'
-      security:
-      - cookieAuth: []
-      - basicAuth: []
-      - {}
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/OrderPosition'
-          description: ''
-    delete:
-      operationId: order_positions_destroy
-      parameters:
-      - in: path
-        name: id
-        schema:
-          type: integer
-        description: A unique integer value identifying this order position.
-        required: true
-      tags:
-      - order_positions
-      security:
-      - cookieAuth: []
-      - basicAuth: []
-      - {}
-      responses:
-        '204':
-          description: No response body
   /api/orders/:
     get:
       operationId: orders_list
@@ -2215,6 +2368,233 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/orders/{order_id}/positions/:
+    get:
+      operationId: orders_positions_list
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: integer
+          title: Заказ
+        required: true
+      tags:
+      - orders
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderPosition'
+          description: ''
+    post:
+      operationId: orders_positions_create
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: integer
+          title: Заказ
+        required: true
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderPosition'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrderPosition'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrderPosition'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderPosition'
+          description: ''
+  /api/orders/{order_id}/positions/{id}/:
+    get:
+      operationId: orders_positions_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this order position.
+        required: true
+      - in: path
+        name: order_id
+        schema:
+          type: integer
+          title: Заказ
+        required: true
+      tags:
+      - orders
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderPosition'
+          description: ''
+    put:
+      operationId: orders_positions_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this order position.
+        required: true
+      - in: path
+        name: order_id
+        schema:
+          type: integer
+          title: Заказ
+        required: true
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderPosition'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrderPosition'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrderPosition'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderPosition'
+          description: ''
+    patch:
+      operationId: orders_positions_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this order position.
+        required: true
+      - in: path
+        name: order_id
+        schema:
+          type: integer
+          title: Заказ
+        required: true
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderPosition'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderPosition'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderPosition'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderPosition'
+          description: ''
+    delete:
+      operationId: orders_positions_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this order position.
+        required: true
+      - in: path
+        name: order_id
+        schema:
+          type: integer
+          title: Заказ
+        required: true
+      tags:
+      - orders
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/orders/{order_id}/sum/:
+    get:
+      operationId: orders_sum_retrieve
+      description: GET /orders/{order_id}/sum/
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - orders
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/orders/add_position/:
+    post:
+      operationId: orders_add_position_create
+      description: |-
+        POST /orders/add-position/
+        body: {"order_id": 7, "service_id": 15, "amount": 3,
+               "provision_time": "2026-12-01T10:00:00+03:00"}
+        resp: {"position_id": 42}
+      tags:
+      - orders
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
   /api/parameters/:
     get:
       operationId: parameters_list
@@ -2367,6 +2747,159 @@ paths:
         required: true
       tags:
       - parameters
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/predicates/:
+    get:
+      operationId: predicates_list
+      tags:
+      - predicates
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Predicate'
+          description: ''
+    post:
+      operationId: predicates_create
+      tags:
+      - predicates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Predicate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Predicate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Predicate'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Predicate'
+          description: ''
+  /api/predicates/{id}/:
+    get:
+      operationId: predicates_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this predicate.
+        required: true
+      tags:
+      - predicates
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Predicate'
+          description: ''
+    put:
+      operationId: predicates_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this predicate.
+        required: true
+      tags:
+      - predicates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Predicate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Predicate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Predicate'
+        required: true
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Predicate'
+          description: ''
+    patch:
+      operationId: predicates_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this predicate.
+        required: true
+      tags:
+      - predicates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPredicate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPredicate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPredicate'
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Predicate'
+          description: ''
+    delete:
+      operationId: predicates_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this predicate.
+        required: true
+      tags:
+      - predicates
       security:
       - cookieAuth: []
       - basicAuth: []
@@ -3269,6 +3802,24 @@ components:
       required:
       - id
       - name
+    Conjunct:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        conjunction_id:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          title: Идентификатор конъюнкции
+        predicate:
+          type: integer
+          title: Предикат
+      required:
+      - conjunction_id
+      - id
+      - predicate
     EconomicActivitySubject:
       type: object
       properties:
@@ -3277,6 +3828,11 @@ components:
           readOnly: true
         name:
           type: string
+          title: Название
+          maxLength: 200
+        address:
+          type: string
+          nullable: true
           maxLength: 200
       required:
       - id
@@ -3315,6 +3871,22 @@ components:
         * `int` - Целое число
         * `real` - Вещественное число
         * `pic` - Картинка
+    FunctionConstraint:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        standard_node:
+          type: integer
+          title: Типовая услуга
+        conjunct:
+          type: integer
+          title: Конъюнкт
+      required:
+      - conjunct
+      - id
+      - standard_node
     Material:
       type: object
       properties:
@@ -3371,22 +3943,36 @@ components:
       required:
       - amount
       - id
+    OperatorEnum:
+      enum:
+      - eq
+      - ne
+      - gt
+      - gte
+      - lt
+      - lte
+      type: string
+      description: |-
+        * `eq` - =
+        * `ne` - !=
+        * `gt` - >
+        * `gte` - >=
+        * `lt` - <
+        * `lte` - <=
     Order:
       type: object
       properties:
         id:
           type: integer
           readOnly: true
-        due_time:
-          type: string
-          format: date-time
-          title: Дата и время исполнения
+        agreed:
+          type: boolean
+          title: Согласован
         client:
           type: integer
           title: Заказчик
       required:
       - client
-      - due_time
       - id
     OrderPosition:
       type: object
@@ -3396,6 +3982,7 @@ components:
           readOnly: true
         order:
           type: integer
+          readOnly: true
           title: Заказ
         service:
           type: integer
@@ -3404,10 +3991,15 @@ components:
           type: integer
           maximum: 2147483647
           minimum: 0
+        provision_time:
+          type: string
+          format: date-time
+          title: Дата и время оказания
       required:
       - amount
       - id
       - order
+      - provision_time
       - service
     Parameter:
       type: object
@@ -3458,18 +4050,6 @@ components:
           type: integer
           readOnly: true
           title: Типовой класс
-        min_param_value:
-          type: integer
-          maximum: 2147483647
-          minimum: -2147483648
-          nullable: true
-          title: Минимальное значение
-        max_param_value:
-          type: integer
-          maximum: 2147483647
-          minimum: -2147483648
-          nullable: true
-          title: Максимальное значение
         num:
           type: integer
           maximum: 2147483647
@@ -3509,6 +4089,20 @@ components:
           type: array
           items:
             type: integer
+    PatchedConjunct:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        conjunction_id:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          title: Идентификатор конъюнкции
+        predicate:
+          type: integer
+          title: Предикат
     PatchedEconomicActivitySubject:
       type: object
       properties:
@@ -3517,6 +4111,11 @@ components:
           readOnly: true
         name:
           type: string
+          title: Название
+          maxLength: 200
+        address:
+          type: string
+          nullable: true
           maxLength: 200
     PatchedEnumeration:
       type: object
@@ -3536,6 +4135,18 @@ components:
           allOf:
           - $ref: '#/components/schemas/EnumerationDataTypeEnum'
           title: Тип данных
+    PatchedFunctionConstraint:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        standard_node:
+          type: integer
+          title: Типовая услуга
+        conjunct:
+          type: integer
+          title: Конъюнкт
     PatchedMaterial:
       type: object
       properties:
@@ -3571,10 +4182,9 @@ components:
         id:
           type: integer
           readOnly: true
-        due_time:
-          type: string
-          format: date-time
-          title: Дата и время исполнения
+        agreed:
+          type: boolean
+          title: Согласован
         client:
           type: integer
           title: Заказчик
@@ -3586,6 +4196,7 @@ components:
           readOnly: true
         order:
           type: integer
+          readOnly: true
           title: Заказ
         service:
           type: integer
@@ -3594,6 +4205,10 @@ components:
           type: integer
           maximum: 2147483647
           minimum: 0
+        provision_time:
+          type: string
+          format: date-time
+          title: Дата и время оказания
     PatchedParameter:
       type: object
       properties:
@@ -3629,23 +4244,28 @@ components:
           type: integer
           readOnly: true
           title: Типовой класс
-        min_param_value:
-          type: integer
-          maximum: 2147483647
-          minimum: -2147483648
-          nullable: true
-          title: Минимальное значение
-        max_param_value:
-          type: integer
-          maximum: 2147483647
-          minimum: -2147483648
-          nullable: true
-          title: Максимальное значение
         num:
           type: integer
           maximum: 2147483647
           minimum: 1
           title: Позиция
+    PatchedPredicate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        parameter:
+          type: integer
+          title: Параметр
+        operator:
+          allOf:
+          - $ref: '#/components/schemas/OperatorEnum'
+          title: Оператор сравнения
+        value:
+          type: string
+          title: Значение
+          maxLength: 200
     PatchedProfession:
       type: object
       properties:
@@ -3696,6 +4316,12 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ServiceComponent'
+        is_variant:
+          type: boolean
+        cost:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
         technological_route:
           allOf:
           - $ref: '#/components/schemas/TypicalTechnologicalRoute'
@@ -3796,12 +4422,6 @@ components:
             type: integer
             writeOnly: true
           writeOnly: true
-        parameters:
-          type: array
-          items:
-            type: integer
-            title: Параметры
-          title: Параметры
         standard_node:
           type: integer
           title: Типовая услуга
@@ -3823,6 +4443,27 @@ components:
           type: integer
           readOnly: true
           title: Перечисление
+    Predicate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        parameter:
+          type: integer
+          title: Параметр
+        operator:
+          allOf:
+          - $ref: '#/components/schemas/OperatorEnum'
+          title: Оператор сравнения
+        value:
+          type: string
+          title: Значение
+          maxLength: 200
+      required:
+      - id
+      - parameter
+      - value
     Profession:
       type: object
       properties:
@@ -3879,16 +4520,23 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ServiceComponent'
+        is_variant:
+          type: boolean
+        cost:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
         technological_route:
           allOf:
           - $ref: '#/components/schemas/TypicalTechnologicalRoute'
           readOnly: true
       required:
       - base_class
+      - cost
       - id
+      - is_variant
       - name
       - technological_route
-      - values
     ServiceComponent:
       type: object
       properties:
@@ -4027,12 +4675,6 @@ components:
             type: integer
             writeOnly: true
           writeOnly: true
-        parameters:
-          type: array
-          items:
-            type: integer
-            title: Параметры
-          title: Параметры
         standard_node:
           type: integer
           title: Типовая услуга
