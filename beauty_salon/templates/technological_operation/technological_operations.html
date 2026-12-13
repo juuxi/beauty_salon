@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
 
-{% block title %}Технические операции - Flora{% endblock %}
+{% block title %}Технологические операции - Flora{% endblock %}
 
 {% block content %}
 <div class="page-header">
-    <h1 class="page-title">Технические операции</h1>
+    <h1 class="page-title">Технологические операции</h1>
     <a href="{% url 'master_dashboard:technological_operation-create' %}" class="btn btn--primary">+ Добавить операцию</a>
 </div>
 <div class="container">
@@ -27,7 +27,7 @@
             </div>
         </div>
         {% empty %}
-        <p>Технические операции пока не добавлены</p>
+        <p>Технологические операции пока не добавлены</p>
         {% endfor %}
     </div>
 </div>
